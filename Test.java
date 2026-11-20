@@ -5,11 +5,69 @@ import java.util.Scanner;
 
 public class csunnav 
 {
+public class CampusGraph{
+
+   //Edge class defines our edges and distances
+   public static class Edge{
+      private final String destination;
+      private final double distance_ft;
+      
+      public Edge(String destination, double distance_ft) {
+           this.destination = destination;
+           this.distance_ft = distance_ft;
+      }
+      
+      public String getDestination() {
+         return destination;
+      }
+      
+      public int getDistance() {
+         return distance_ft;
+      }
+         
+   }//End of Edge class
+ 
+ //Creates adjacency list that stores the list of paths from a predetermined location
+ //Second map attaches Building IDs to its Name
+   private final Map<String, List<Edge>> adjacencyList = new HashMap<>();
+   private final Map<String, String> buildingNames = new HashMap<>();
+   
+   public void addBuilding(String buildingID, String buildingName){
+      buildingNames.put(buildingID, buildingName);
+      adjacencyList.putIfAbsent(buildingID, new ArrayList<>());
+   }
+   public String getBuildingName(String buildingID) {
+      return buildingNames.getOrDefault(buildingID,buildingID);
+   }
+   
+   
+// adds a location(node) if its not already in the map(graph)
+   public void addLocation(String location){
+      adjacencyList.putIfAbsent(location.new ArrayList<>());
+   }
+
+   public void addTwoWayRoute(String Building_A, String Building_B, int distance_ft){
+      addpath(Building_A, Building_B, distance_ft);
+      addpath(Building_B, Building_A, distance_ft);
+   }
+   
+   private void addpath(String from, String to, int distance_ft){
+      addLocation(from);
+      addLocation(to);
+      
+      adjacencyList.get(from).add(new Edge(to, distance_ft));
+   }
+   
+   public List<Edge> getAdjacentNodes(String location) {
+      return Collections.unmodifiableList( adjacencyList.getourDefault(location, Collections.emptyList()));
+   }
+
+    
     public static void main(String[] args) 
     {
         // making graph 
        // graph.addpath("A", "B", 4); 
-        use Graph graph = new Graph();
+        use CampusGraph graph = new CampusGraph();
         graph.addpath("","", ); // dont need AK to AA and AA to AK they are the same
         graph.addpath("","", ); 
         graph.addpath("","", );
