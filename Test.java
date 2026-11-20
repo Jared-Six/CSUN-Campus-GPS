@@ -66,33 +66,10 @@ public class CampusGraph{
     public static void main(String[] args) 
     {
         // making graph 
-       // graph.addpath("A", "B", 4); 
+       // graph.addTwoWayRoute("A", "B", 4); 
         use CampusGraph graph = new CampusGraph();
-        graph.addpath("","", ); // dont need AK to AA and AA to AK they are the same
-        graph.addpath("","", ); 
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
-        graph.addpath("","", );
+        graph.addTwoWayRoute("","", ); // dont need AK to AA and AA to AK they are the same
+        
         
       Scanner scanner = new Scanner(System.in);
       System.out.println("""
