@@ -7,6 +7,35 @@ public class csunnav
 {
     public static void main(String[] args) 
     {
+        // making graph 
+       // graph.addpath("A", "B", 4); 
+        use Graph graph = new Graph();
+        graph.addpath("","", ); // dont need AK to AA and AA to AK they are the same
+        graph.addpath("","", ); 
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        graph.addpath("","", );
+        
       Scanner scanner = new Scanner(System.in);
       System.out.println("""
         AK  Addie Klotz Student Health Center
@@ -81,5 +110,8 @@ public class csunnav
 
         
        scanner.close();
+
+
+      
     }
 }
