@@ -57,7 +57,7 @@ public class CampusGraph{
    }
 
 
-public void CampusBuildings(staring lol){
+public static void CampusBuildings(str arg[] ){
   addBuilding("AA", "Asian American Activities Center");
   addBuilding("AC", "Art and Design Center");
   addBuilding("AG", "Art Gallery");
