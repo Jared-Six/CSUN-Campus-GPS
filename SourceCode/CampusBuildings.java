@@ -1,3 +1,108 @@
+
+addBuilding("AA", "Asian American Activities Center");
+addBuilding("AC", "Art and Design Center");
+addBuilding("AG", "Art Gallery");
+addBuilding("AK", "Addie Klotz Student Health Center");
+addBuilding("AR", "Arbor Grill");
+addBuilding("ATEC", "Autodesk Technology Engagement Center");
+addBuilding("BB", "Bookstein Hall");
+addBuilding("BC", "Abbott and Linda Brown Western Center for Adaptive Aquatic Therapy");
+addBuilding("BH", "Bayramian Hall");
+addBuilding("BL", "Black House");
+addBuilding("BP", "Donald Bianchi Planetarium");
+addBuilding("CC", "Children's Center");
+addBuilding("CH", "Chicano House");
+addBuilding("CP", "Central Plant");
+addBuilding("CPS", "Community Policing Substation");
+addBuilding("CR", "Chaparral Hall");
+addBuilding("CS", "Citrus Hall");
+addBuilding("CSC", "Campus Store Complex");
+addBuilding("CY", "Cypress Hall");
+addBuilding("EA", "Education Administration");
+addBuilding("ED", "Education Building");
+addBuilding("EH", "Eucalyptus Hall");
+addBuilding("EU", "Extended University Commons");
+addBuilding("FT", "Fitness Center / Nautilus");
+//gh
+addBuilding("GR", "Greenhouse");
+addBuilding("GS", "Grand Salon");
+addBuilding("IA", "Intercollegiate Athletics Office");
+addBuilding("JA", "C.R. Johnson Auditorium");
+addBuilding("JC", "Jeanne Chisholm Hall / NCOD");
+addBuilding("JD", "Jacaranda Hall");
+addBuilding("JP", "Jogging Path");
+addBuilding("JR", "Jerome Richfield Hall");
+addBuilding("LA", "Kurland Lecture Hall");
+addBuilding("LH", "Laurel Hall");
+addBuilding("LL", "Lilac Hall");
+addBuilding("LO", "Live Oak Hall");
+addBuilding("LS", "Child and Family Studies Lab School");
+addBuilding("MG", "Magnolia Hall");
+addBuilding("MH", "Monterey Hall");
+addBuilding("MT", "Matador Hall");
+addBuilding("MZ", "Manzanita Hall");
+addBuilding("NA", "Charles H. Noski Auditorium");
+addBuilding("NH", "Nordhoff Hall");
+//NRC
+addBuilding("OC", "Orchard Conference Center");
+addBuilding("OWC", "Oasis Wellness Center");
+addBuilding("PDS", "Plaza del Sol Performance Hall");
+addBuilding("PPM", "Physical Plant Management");
+addBuilding("PS", "Police Services");
+addBuilding("RH", "Recital Hall");
+addBuilding("SB", "Sustainability Center");
+addBuilding("SC", "Sierra Center");
+addBuilding("SG", "Sagebrush Hall");
+addBuilding("SH", "Sierra Hall");
+addBuilding("SN", "Santa Susana Hall");
+addBuilding("SQ", "Sequoia Hall");
+addBuilding("SRC", "Student Recreation Center");
+addBuilding("ST", "Sierra Tower");
+//SWA
+addBuilding("TH", "Experimental Theatre");
+addBuilding("TS", "The Soraya");
+addBuilding("UL", "University Library");
+addBuilding("UP", "University Park Apartments");
+addBuilding("USU", "University Student Union");
+addBuilding("UV", "University Village Apartments");
+addBuilding("VH", "Valera Hall");
+//VN
+addBuilding("WC", "Women's Research and Resource Center");
+
+// Parking Areas
+addBuilding("B1", "Parking Area B1");
+addBuilding("B2", "Parking Area B2");
+addBuilding("B3", "Parking Area B3");
+addBuilding("B4", "Parking Area B4");
+addBuilding("B5", "Parking Area B5");
+addBuilding("B6", "Parking Area B6");
+addBuilding("D1", "Parking Area D1");
+addBuilding("D6", "Parking Area D6");
+addBuilding("E5", "Parking Area E5");
+addBuilding("E6", "Parking Area E6");
+addBuilding("E9", "Parking Area E9");
+addBuilding("F10", "Parking Area F10");
+addBuilding("F2", "Parking Area F2");
+addBuilding("F3", "Parking Area F3");
+addBuilding("F4", "Parking Area F4");
+addBuilding("F5", "Parking Area F5");
+addBuilding("F7", "Parking Area F7");
+addBuilding("F8", "Parking Area F8");
+addBuilding("F9", "Parking Area F9");
+addBuilding("G1", "Parking Area G1");
+addBuilding("G3", "Parking Area G3");
+addBuilding("G4", "Parking Area G4");
+addBuilding("G6", "Parking Area G6");
+addBuilding("G7", "Parking Area G7");
+addBuilding("G8", "Parking Area G8");
+addBuilding("G9", "Parking Area G9");
+addBuilding("G10", "Parking Area G10");
+addBuilding("G11", "Parking Area G11");
+
+
+
+
+
 graph.addTwoWayRoute(“AK”,“CR”, 349 );
 graph.addTwoWayRoute(“AK”,“GR”, 528 );
 graph.addTwoWayRoute(“AK”,“JC”, 337 );
