@@ -23,7 +23,7 @@ addBuilding("ED", "Education Building");
 addBuilding("EH", "Eucalyptus Hall");
 addBuilding("EU", "Extended University Commons");
 addBuilding("FT", "Fitness Center / Nautilus");
-//gh
+addBuilding("GH", "Goodman Hall");
 addBuilding("GR", "Greenhouse");
 addBuilding("GS", "Grand Salon");
 addBuilding("IA", "Intercollegiate Athletics Office");
@@ -43,7 +43,7 @@ addBuilding("MT", "Matador Hall");
 addBuilding("MZ", "Manzanita Hall");
 addBuilding("NA", "Charles H. Noski Auditorium");
 addBuilding("NH", "Nordhoff Hall");
-//NRC
+addBuilding("NRC", "Northridge Recreational Center Complex");
 addBuilding("OC", "Orchard Conference Center");
 addBuilding("OWC", "Oasis Wellness Center");
 addBuilding("PDS", "Plaza del Sol Performance Hall");
@@ -58,7 +58,7 @@ addBuilding("SN", "Santa Susana Hall");
 addBuilding("SQ", "Sequoia Hall");
 addBuilding("SRC", "Student Recreation Center");
 addBuilding("ST", "Sierra Tower");
-//SWA
+addBuilding("SWA", "USU Southwest Addition");
 addBuilding("TH", "Experimental Theatre");
 addBuilding("TS", "The Soraya");
 addBuilding("UL", "University Library");
@@ -66,7 +66,7 @@ addBuilding("UP", "University Park Apartments");
 addBuilding("USU", "University Student Union");
 addBuilding("UV", "University Village Apartments");
 addBuilding("VH", "Valera Hall");
-//VN
+addBuilding("VN", "Valera Nest Basic Needs Suite");
 addBuilding("WC", "Women's Research and Resource Center");
 
 // Parking Areas
