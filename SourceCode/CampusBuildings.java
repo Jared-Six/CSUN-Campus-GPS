@@ -58,6 +58,10 @@ public class CampusGraph{
 
 
 public static void CampusBuildings(str arg[] ){
+
+   
+  CampusGraph graph = new CampusGraph();
+   
   addBuilding("AA", "Asian American Activities Center");
   addBuilding("AC", "Art and Design Center");
   addBuilding("AG", "Art Gallery");
