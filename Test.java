@@ -10,9 +10,9 @@ public class CampusGraph{
    //Edge class defines our edges and distances
    public static class Edge{
       private final String destination;
-      private final double distance_ft;
+      private final int distance_ft;
       
-      public Edge(String destination, double distance_ft) {
+      public Edge(String destination, int distance_ft) {
            this.destination = destination;
            this.distance_ft = distance_ft;
       }
@@ -37,13 +37,13 @@ public class CampusGraph{
       adjacencyList.putIfAbsent(buildingID, new ArrayList<>());
    }
    public String getBuildingName(String buildingID) {
-      return buildingNames.getOrDefault(buildingID,buildingID);
+      return buildingNames.getOrDefault(buildingID, buildingID);
    }
    
    
 // adds a location(node) if its not already in the map(graph)
    public void addLocation(String location){
-      adjacencyList.putIfAbsent(location.new ArrayList<>());
+      adjacencyList.putIfAbsent(location, new ArrayList<>());
    }
 
    public void addTwoWayRoute(String Building_A, String Building_B, int distance_ft){
