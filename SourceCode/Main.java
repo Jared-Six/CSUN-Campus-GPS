@@ -1,1 +1,162 @@
+import java.util.Scanner;
+import java.util.ArrayList;
 
+public class Main {
+
+    public static void main(String[] args) {
+        
+        // retrieves the list of buildings and locations on campus from Building.java
+        
+        ArrayList<Building> buildings = Building.getBuildings();
+
+        // this is where user is able to select starting and destination locations
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("CSUN CAMPUS NAVIGATOR");
+
+        // for selecting starting building
+
+        Building startingBuilding = searchForBuilding(
+            scanner,
+            buildings,
+            "Enter your starting location: "
+        );
+
+        if (startingBuilding == null) {
+            scanner.close();
+            return;
+        }
+
+        // for selecting destination building
+
+        Building destinationBuilding = searchForBuilding(
+            scanner,
+            buildings,
+            "Enter your destination location: "
+        );
+
+        if (destinationBuilding == null) {
+            scanner.close();
+            return;
+        }
+
+        // display for selected starting and desination locations
+        System.out.println(" ");
+        System.out.println("Current Selected Route: ");
+
+        System.out.println("Starting point: " + startingBuilding.name);
+        System.out.println("Starting abbreviation: " + startingBuilding.abbreviation);
+
+        System.out.println();
+
+        System.out.println("Destination: " + destinationBuilding.name);
+        System.out.println("Destination abbreviation: " + destinationBuilding.abbreviation);
+
+        scanner.close();
+    }
+
+    // for searching and selecting a location from the list
+
+    public static Building searchForBuilding(
+            Scanner scanner,
+            ArrayList<Building> buildings,
+            String prompt) {
+
+        System.out.print("\n" + prompt);
+
+        String search = scanner.nextLine().trim().toUpperCase();
+
+        if (search.isEmpty()) {
+            System.out.println("Please enter a search term.");
+            return null;
+        }
+
+        // searching and ranking results
+
+        ArrayList<Building> results = new ArrayList<>(buildings);
+
+        results.sort((b1, b2) -> {
+
+            double score1 = getBuildingScore(search, b1);
+            double score2 = getBuildingScore(search, b2);
+
+            return Double.compare(score2, score1);
+        });
+
+
+        // displays the top 3 results to user
+
+        System.out.println("\nTop search results:");
+
+        int numberOfResults = Math.min(3, results.size());
+
+        for (int i = 0; i < numberOfResults; i++) {
+
+            Building building = results.get(i);
+
+            double score = getBuildingScore(search, building);
+
+            System.out.printf(
+                "%d. %s (%s) - %.2f%% similarity%n",
+                i + 1,
+                building.name,
+                building.abbreviation,
+                score
+            );
+        }
+
+
+        // allows user to select a building from the top 3 list
+
+        System.out.print(
+            "\nSelect a building (1-" + numberOfResults + "): "
+        );
+
+        try {
+
+            int selection = Integer.parseInt(scanner.nextLine());
+
+            if (selection >= 1 && selection <= numberOfResults) {
+
+                Building selectedBuilding = results.get(selection - 1);
+
+                System.out.println("\nBuilding selected!");
+                System.out.println("Building: " + selectedBuilding.name);
+                System.out.println("Abbreviation: " + selectedBuilding.abbreviation);
+
+                return selectedBuilding;
+
+            } else {
+
+                System.out.println("Invalid selection.");
+                return null;
+            }
+
+        } catch (NumberFormatException e) {
+
+            System.out.println("Please enter a valid number.");
+            return null;
+        }
+    }
+
+
+    // calculates the similiarity score
+
+    public static double getBuildingScore(String search, Building building) {
+
+        double nameScore = LCS.similarity(
+            search,
+            building.name.toUpperCase()
+        );
+
+        double abbreviationScore = LCS.similarity(
+            search,
+            building.abbreviation.toUpperCase()
+        );
+
+        // returns whichever comparison has the higher score
+
+        return Math.max(nameScore, abbreviationScore);
+    }
+}
