@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.*;
 import java.util.ArrayList;
 
 public class Main {
@@ -53,12 +54,13 @@ public class Main {
         System.out.println("Destination: " + destinationBuilding.name);
         System.out.println("Destination abbreviation: " + destinationBuilding.abbreviation);
 
+            //Builds the graph for dijkstra and retrieves the shortest path based on the algorithms computation
+    CampusGraph campus = CampusGraph.buildCampusMap();
+    List<CampusGraph.Edge> path = DijkstrasAlgorithm.shortestPath(campus, startingBuilding.abbreviation, destinationBuilding.abbreviation);
+        
         scanner.close();
     }
 
-    //Builds the graph for dijkstra and retrieves the shortest path based on the algorithm
-    CampusGraph campus = CampusGraph.buildCampusMap();
-    List<Edge> path = DijkstrasAlgorithm.shortestPath(campus, startingBuilding.abbreviation, destinationBuilding.abbreviation);
 
     // for searching and selecting a location from the list
 
