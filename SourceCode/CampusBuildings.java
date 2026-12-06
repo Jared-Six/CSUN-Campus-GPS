@@ -57,7 +57,7 @@ public class CampusGraph{
    }
 
 
-public static void CampusBuildings(str arg[] ){
+public static CampusGraph build(){
 
    
   CampusGraph graph = new CampusGraph();
