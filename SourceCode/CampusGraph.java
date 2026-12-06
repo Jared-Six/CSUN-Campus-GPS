@@ -57,7 +57,7 @@ public class CampusGraph{
    }
 
 
-public static CampusGraph build(){
+public static CampusGraph buildCampusMap(){
 
    
   CampusGraph graph = new CampusGraph();
@@ -109,7 +109,7 @@ public static CampusGraph build(){
   graph.addBuilding("NRC", "Northridge Recreational Center Complex");
   graph.addBuilding("OC", "Orchard Conference Center");
   graph.addBuilding("OWC", "Oasis Wellness Center");
-  graph.addBuilding("PDS", "Plaza del Sol Performance Hall");
+  graph.addBuilding("PDS", "Plaza del Sol Performance Hall"); //
   graph.addBuilding("PPM", "Physical Plant Management");
   graph.addBuilding("PS", "Police Services");
   graph.addBuilding("RH", "Recital Hall");
@@ -203,7 +203,7 @@ public static CampusGraph build(){
   graph.addTwoWayRoute("ATEC","SB", 528 );
   graph.addTwoWayRoute("ATEC","SG", 528 );
   graph.addTwoWayRoute("ATEC","SQ", 450 );
-  graph.addTwoWayRoute("ATEC","SOL", 528 );
+  graph.addTwoWayRoute("ATEC","PDS", 528 );
   graph.addTwoWayRoute("ATEC","E5", 335 );
   graph.addTwoWayRoute("ATEC","F4", 528 );
   
@@ -258,6 +258,8 @@ public static CampusGraph build(){
   
   graph.addTwoWayRoute("CPS","F7", 450 );
   graph.addTwoWayRoute("CPS","F8", 528 );
+
+   return graph;
 
 }
   
