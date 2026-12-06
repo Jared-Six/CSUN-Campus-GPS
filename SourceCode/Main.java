@@ -56,6 +56,10 @@ public class Main {
         scanner.close();
     }
 
+    //Builds the graph for dijkstra and retrieves the shortest path based on the algorithm
+    CampusGraph campus = CampusGraph.buildCampusMap();
+    List<Edge> path = DijkstrasAlgorithm.shortestPath(campus, startingBuilding.abbreviation, destinationBuilding.abbreviation);
+
     // for searching and selecting a location from the list
 
     public static Building searchForBuilding(
@@ -145,12 +149,12 @@ public class Main {
 
     public static double getBuildingScore(String search, Building building) {
 
-        double nameScore = LCS.similarity(
+        double nameScore = LCSAlgorithm.similarity(
             search,
             building.name.toUpperCase()
         );
 
-        double abbreviationScore = LCS.similarity(
+        double abbreviationScore = LCSAlgorithm.similarity(
             search,
             building.abbreviation.toUpperCase()
         );
