@@ -1,3 +1,9 @@
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.Collections;
 
 public class CampusGraph{
 
@@ -20,7 +26,8 @@ public class CampusGraph{
       }
          
    }//End of Edge class
- 
+//----------------------------------------------------------------------------------
+   
  //Creates adjacency list that stores the list of paths from a predetermined location
  //Second map attaches Building IDs to its Name
    private final Map<String, List<Edge>> adjacencyList = new HashMap<>();
@@ -53,7 +60,7 @@ public class CampusGraph{
    }
    
    public List<Edge> getAdjacentNodes(String location) {
-      return Collections.unmodifiableList( adjacencyList.getOrDefault(location, Collections.emptyList()));
+      return Collections.unmodifiableSet( adjacencyList.keySet());
    }
 
 
@@ -261,5 +268,6 @@ public static CampusGraph buildCampusMap(){
 
    return graph;
 
+   }
 }
   
