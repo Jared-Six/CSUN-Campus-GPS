@@ -1,4 +1,4 @@
-public class LCS {
+public class LCSAlgorithm {
 
     // calculates the Longest Common Subsequence
 
