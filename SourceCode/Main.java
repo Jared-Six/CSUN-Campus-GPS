@@ -1,23 +1,19 @@
 import java.util.Scanner;
-import java.util.*;
 import java.util.ArrayList;
 
 public class Main {
-
+//-------------------------------------------------------------------------------------------
     public static void main(String[] args) {
         
         // retrieves the list of buildings and locations on campus from Building.java
-        
         ArrayList<Building> buildings = Building.getBuildings();
 
         // this is where user is able to select starting and destination locations
-
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("CSUN CAMPUS NAVIGATOR");
 
         // for selecting starting building
-
         Building startingBuilding = searchForBuilding(
             scanner,
             buildings,
@@ -56,10 +52,25 @@ public class Main {
 
             //Builds the graph for dijkstra and retrieves the shortest path based on the algorithms computation
     CampusGraph campus = CampusGraph.buildCampusMap();
-    List<CampusGraph.Edge> path = DijkstrasAlgorithm.shortestPath(campus, startingBuilding.abbreviation, destinationBuilding.abbreviation);
-        
+    DijkstraAlgorithm.PathResult result = DijkstrasAlgorithm.shortestPath(campus, startingBuilding.abbreviation, destinationBuilding.abbreviation);
+
+        System.out.println();
+
+        if(result.getPath().isEmpty()){
+            System.out.println("No route found between those two locations.");
+        } else {
+            System.out.println("Shortest route: ");
+            for(int i = 0; i < result.getPath().size(); i++){
+                String id = result.getPath().get(i);
+                String name = campus.getBuildingName(id);
+
+                System.out.printf("%d. %s (%s)%n", i +  1, name, id);
+            }
+            System.out.printf("%nTotal distance: %.0f ft%n", result.getDistance());
+        }
         scanner.close();
     }
+    //-----------------------------End of Main---------------------------------------------------------------------------
 
 
     // for searching and selecting a location from the list
