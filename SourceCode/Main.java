@@ -73,12 +73,16 @@ public class Main {
     //-----------------------------End of Main---------------------------------------------------------------------------
 
 
-    // for searching and selecting a location from the list
+     // for searching and selecting a location from the list
 
     public static Building searchForBuilding(
             Scanner scanner,
             ArrayList<Building> buildings,
             String prompt) {
+
+                // added while loop for option 4, as it keeps method running until user selects a valid building or exits the program
+
+                while (true) {
 
         System.out.print("\n" + prompt);
 
@@ -86,7 +90,7 @@ public class Main {
 
         if (search.isEmpty()) {
             System.out.println("Please enter a search term.");
-            return null;
+            continue;
         }
 
         // searching and ranking results
@@ -126,9 +130,10 @@ public class Main {
 
         // allows user to select a building from the top 3 list
 
+        System.out.println("\n4. Try Again");
+
         System.out.print(
-            "\nSelect a building (1-" + numberOfResults + "): "
-        );
+            "\nSelect a building (1-" + numberOfResults + ") or 4 to try again: ");
 
         try {
 
@@ -144,18 +149,29 @@ public class Main {
 
                 return selectedBuilding;
 
-            } else {
+            }
 
-                System.out.println("Invalid selection.");
-                return null;
+            // if user wants to search again
+
+            else if (selection == 4) {
+                continue;
+            }
+
+            // invalid selection if user enters a number outside of the range of 1-4
+            
+            else {
+
+                System.out.println("Invalid selection. Please choose 1-4.");
+                continue;
             }
 
         } catch (NumberFormatException e) {
 
             System.out.println("Please enter a valid number.");
-            return null;
+            continue;
         }
     }
+}
 
 
     // calculates the similiarity score
